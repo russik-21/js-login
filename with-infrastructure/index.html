@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вход в аккаунт | Склон</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
+          <path fill="#285de0" d="M0 29 16 2h7L7 29zm11 0L25 6l15 23h-9l-6-10-6 10z" />
+        </svg>
+        Склон
+      </div>
+      <button class="link" id="help" type="button">Данные для входа</button>
+    </header>
+
+    <main>
+      <div class="card">
+        <div class="picture" aria-hidden="true">
+          <span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Шерегеш
+          </span>
+        </div>
+
+        <section aria-labelledby="title">
+          <h1 id="title" tabindex="-1">Вход в аккаунт</h1>
+          <form id="login" novalidate>
+            <div class="socials">
+              <button type="button" class="social">
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="7" fill="#0077ff" />
+                  <path
+                    fill="white"
+                    d="M3 7h3c.4 3.8 2 5.5 3.8 6V7h2.8v3.5c1.7-.2 3.3-1.8 3.9-3.5h3c-.5 2-1.9 3.8-3.6 4.7 1.7.7 3.6 2.4 4.4 5.3h-3.1c-.7-1.8-2.2-3.3-4.6-3.5V17C6.5 17 3.5 13.2 3 7"
+                  />
+                </svg>
+                ВКонтакте
+              </button>
+              <button type="button" class="social">
+                <span class="ya" aria-hidden="true">Я</span>Яндекс
+              </button>
+            </div>
+            <p class="divider">или по почте</p>
+
+            <label for="email">Электронная почта</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              autocomplete="username"
+              placeholder="name@example.com"
+              required
+              aria-describedby="email-error"
+            />
+            <p class="error" id="email-error"></p>
+
+            <label for="password">Пароль</label>
+            <div class="password">
+              <input
+                id="password"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Минимум 8 символов"
+                minlength="8"
+                required
+                aria-describedby="password-error"
+              />
+              <button id="show" type="button" aria-label="Показать пароль" aria-pressed="false">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path class="slash" d="M3 3 21 21" />
+                </svg>
+              </button>
+            </div>
+            <p class="error" id="password-error"></p>
+
+            <label class="remember">
+              <input id="remember" type="checkbox" /> Сохранять сессию
+            </label>
+            <p class="error" id="message" role="alert"></p>
+            <button type="submit" class="primary">Войти</button>
+          </form>
+
+          <div id="account" hidden>
+            <p id="user"></p>
+            <button class="primary" type="button" id="logout">Выйти</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 Склон</span>
+      <button type="button" class="link" id="snow" aria-pressed="false">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.6"
+          fill="none"
+          stroke-linecap="round"
+        >
+          <path
+            d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3 7l18 10M3 10l4-1-1-4m12 14-1-4 4-1M3 17 21 7M3 14l4 1-1 4M18 5l-1 4 4 1"
+          />
+        </svg>
+        Снег
+      </button>
+    </footer>
+
+    <dialog aria-labelledby="demo-title">
+      <h2 id="demo-title">Данные для входа</h2>
+      <p>Почта <b id="demo-email"></b></p>
+      <p>Пароль <b id="demo-password"></b></p>
+      <form method="dialog">
+        <button class="primary">Закрыть</button>
+      </form>
+    </dialog>
+  </body>
+</html>
